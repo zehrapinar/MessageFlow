@@ -1,0 +1,36 @@
+﻿# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+
+# Logs
+*.log
+webhook-log.txt
+
+# Local settings / secrets
+appsettings.Development.json
+secrets.json
+
+# User uploads
+wwwroot/uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Publish
+publish/

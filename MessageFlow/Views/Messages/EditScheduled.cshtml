@@ -1,0 +1,247 @@
+﻿@model MessageFlow.Models.Message
+
+@{
+    ViewData["Title"] = "Planlanan Mesajı Düzenle";
+}
+
+<div class="edit-scheduled-page">
+
+    <div class="edit-scheduled-container">
+
+        <div class="edit-scheduled-header">
+
+            <div>
+                <h2>Planlanan Mesajı Düzenle</h2>
+                <p>Mesaj içeriğini, alıcıyı veya gönderim zamanını güncelleyin.</p>
+            </div>
+
+            <a asp-action="Scheduled"
+               class="edit-scheduled-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Planlananlara Dön
+
+            </a>
+
+        </div>
+
+
+        <form asp-action="EditScheduled"
+              asp-route-id="@Model.Id"
+              method="post"
+              class="edit-scheduled-form">
+
+            <input type="hidden" asp-for="Id" />
+
+
+            <div class="edit-scheduled-card">
+
+                <div asp-validation-summary="All"
+                     class="edit-scheduled-validation">
+                </div>
+
+
+                <!-- ALICI -->
+                <div class="edit-scheduled-group">
+
+                    <label class="edit-scheduled-label">
+                        Alıcı
+                    </label>
+
+                    <div class="edit-scheduled-control-wrapper">
+
+                        <span class="edit-scheduled-control-icon">
+                            <i class="bi bi-person"></i>
+                        </span>
+
+                        <select asp-for="ContactId"
+                                class="edit-scheduled-control edit-scheduled-select">
+
+                            @foreach (var contact in ViewBag.Contacts)
+                            {
+                                <option value="@contact.Id">
+                                    @contact.FullName - @contact.PhoneNumber
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESAJ -->
+                <div class="edit-scheduled-group">
+
+                    <div class="edit-scheduled-label-row">
+
+                        <label class="edit-scheduled-label"
+                               for="messageContent">
+
+                            Mesaj
+
+                        </label>
+
+                        <span class="edit-scheduled-counter">
+                            <span id="characterCount">0</span>/1024
+                        </span>
+
+                    </div>
+
+                    <textarea asp-for="Content"
+                              id="messageContent"
+                              class="edit-scheduled-control edit-scheduled-textarea"
+                              rows="6"
+                              maxlength="1024"
+                              placeholder="Mesajınızı yazın..."></textarea>
+
+                </div>
+
+
+                <!-- TARİH -->
+                <div class="edit-scheduled-group">
+
+                    <label class="edit-scheduled-label">
+                        Gönderim Tarihi ve Saati
+                    </label>
+
+                    <div class="edit-scheduled-control-wrapper">
+
+                        <span class="edit-scheduled-control-icon">
+                            <i class="bi bi-calendar3"></i>
+                        </span>
+
+                        <input asp-for="ScheduledAt"
+                               type="datetime-local"
+                               id="scheduledAt"
+                               class="edit-scheduled-control edit-scheduled-datetime" />
+
+                    </div>
+
+                    <small class="edit-scheduled-help">
+                        Geçmiş bir tarih veya saat seçilemez.
+                    </small>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="edit-scheduled-actions">
+
+                    <a asp-action="Scheduled"
+                       class="edit-scheduled-cancel">
+
+                        Vazgeç
+
+                    </a>
+
+                    <button type="submit"
+                            class="edit-scheduled-submit">
+
+                        <i class="bi bi-check2"></i>
+                        Değişiklikleri Kaydet
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const scheduledAt =
+                document.getElementById("scheduledAt");
+
+            const messageContent =
+                document.getElementById("messageContent");
+
+            const characterCount =
+                document.getElementById("characterCount");
+
+
+            /* =========================
+               CHARACTER COUNTER
+            ========================= */
+
+            function updateCharacterCount() {
+
+                if (!messageContent || !characterCount)
+                    return;
+
+                characterCount.textContent =
+                    messageContent.value.length;
+            }
+
+            updateCharacterCount();
+
+            messageContent?.addEventListener(
+                "input",
+                updateCharacterCount
+            );
+
+
+            /* =========================
+               MINIMUM DATE
+            ========================= */
+
+            if (!scheduledAt)
+                return;
+
+
+            function updateMinimumDateTime() {
+
+                const now = new Date();
+
+                now.setSeconds(0);
+                now.setMilliseconds(0);
+
+                const year =
+                    now.getFullYear();
+
+                const month =
+                    String(now.getMonth() + 1)
+                        .padStart(2, "0");
+
+                const day =
+                    String(now.getDate())
+                        .padStart(2, "0");
+
+                const hours =
+                    String(now.getHours())
+                        .padStart(2, "0");
+
+                const minutes =
+                    String(now.getMinutes())
+                        .padStart(2, "0");
+
+
+                scheduledAt.min =
+                    `${year}-${month}-${day}T${hours}:${minutes}`;
+            }
+
+
+            updateMinimumDateTime();
+
+
+            scheduledAt.addEventListener(
+                "focus",
+                updateMinimumDateTime
+            );
+
+        });
+
+    </script>
+
+}

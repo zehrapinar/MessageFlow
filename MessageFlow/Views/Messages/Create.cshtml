@@ -1,0 +1,616 @@
+﻿@{
+    ViewData["Title"] = "Yeni Mesaj";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="modal fade"
+         id="successModal"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content message-success-modal">
+
+                <div class="modal-body">
+
+                    <div class="message-success-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <h4>
+                        İşlem Başarılı
+                    </h4>
+
+                    <p>
+                        @TempData["SuccessMessage"]
+                    </p>
+
+                    <button type="button"
+                            class="message-success-button"
+                            data-bs-dismiss="modal">
+
+                        Tamam
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+
+<div class="new-message-page">
+
+    <div class="new-message-container">
+
+        <div class="new-message-header">
+
+            <h2>
+                Yeni Mesaj
+            </h2>
+
+        </div>
+
+
+        <form asp-action="Create"
+              method="post"
+              enctype="multipart/form-data"
+              id="messageForm">
+
+
+            <div class="new-message-card">
+
+
+                <!-- ========================= -->
+                <!-- ALICI                     -->
+                <!-- ========================= -->
+
+                <div class="new-message-group">
+
+                    <label class="new-message-label">
+                        Alıcı
+                    </label>
+
+
+                    <div class="recipient-select-wrapper">
+
+                        <span class="recipient-search-icon">
+                            <i class="bi bi-search"></i>
+                        </span>
+
+                        <select name="ContactId"
+                                id="contactSelect"
+                                class="new-message-control recipient-select">
+
+                            <option value="">
+                                Kişi ara...
+                            </option>
+
+                            @foreach (var contact in ViewBag.Contacts)
+                            {
+                                <option value="@contact.Id">
+                                    @contact.FullName - @contact.PhoneNumber
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="recipient-alternative">
+
+                        <span>
+                            veya
+                        </span>
+
+                        <button type="button"
+                                class="recipient-phone-button"
+                                id="phoneNumberToggle">
+
+                            Telefon Numarası ile Ekle
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="phoneNumberArea"
+                         class="phone-number-area">
+
+                        <input type="tel"
+                               id="manualPhoneInput"
+                               name="ManualPhone"
+                               class="new-message-control"
+                               placeholder="05555555555"
+                               maxlength="11"
+                               inputmode="numeric"
+                               autocomplete="tel"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 11)" />
+
+                        <small>
+                            Kayıtlı olmayan bir numaraya mesaj göndermek için kullanabilirsiniz.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- MESAJ                     -->
+                <!-- ========================= -->
+
+                <div class="new-message-group">
+
+                    <label class="new-message-label"
+                           for="messageContent">
+
+                        Mesaj
+
+                    </label>
+
+                    <textarea name="Content"
+                              id="messageContent"
+                              class="new-message-control new-message-textarea"
+                              maxlength="1024"
+                              placeholder="Mesajınızı yazın..."></textarea>
+
+
+                    <div class="new-message-counter">
+
+                        <span id="characterCount">
+                            0
+                        </span>
+
+                        / 1024 karakter
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- DOSYA                     -->
+                <!-- ========================= -->
+
+                <div class="new-message-group">
+
+                    <label class="new-message-label">
+                        Dosya / Ek
+                    </label>
+
+
+                    <label for="attachmentInput"
+                           class="new-message-attachment">
+
+                        <span class="attachment-icon">
+                            <i class="bi bi-paperclip"></i>
+                        </span>
+
+                        <span id="fileText">
+                            Görsel, PDF veya Belge ekleyin
+                        </span>
+
+                    </label>
+
+
+                    <input type="file"
+                           name="Attachment"
+                           id="attachmentInput"
+                           class="d-none"
+                           accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" />
+
+
+                    <div id="fileError"
+                         class="new-message-file-error">
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- GÖNDERİM ZAMANI           -->
+                <!-- ========================= -->
+
+                <div class="new-message-group">
+
+                    <label class="new-message-label">
+                        Gönderim Zamanı
+                    </label>
+
+
+                    <div class="new-message-send-options">
+
+                        <button type="button"
+                                id="sendNowButton"
+                                class="new-message-send-option active">
+
+                            Şimdi Gönder
+
+                        </button>
+
+
+                        <button type="button"
+                                id="scheduleButton"
+                                class="new-message-send-option">
+
+                            Tarih & Saat Seç
+
+                        </button>
+
+                    </div>
+
+
+                    <input type="hidden"
+                           name="SendType"
+                           id="sendType"
+                           value="now" />
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- TARİH & SAAT              -->
+                <!-- ========================= -->
+
+                <div id="scheduleArea"
+                     class="new-message-schedule-area">
+
+                    <label class="new-message-label">
+                        Tarih ve Saat
+                    </label>
+
+                    <input type="datetime-local"
+                           name="ScheduledAt"
+                           id="scheduledAt"
+                           class="new-message-control" />
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- SUBMIT                    -->
+                <!-- ========================= -->
+
+                <button type="submit"
+                        id="messageSubmitButton"
+                        class="new-message-submit">
+
+                    <span class="new-message-submit-icon">
+                        <i class="bi bi-send"></i>
+                    </span>
+
+                    <span id="messageSubmitText">
+                        Mesajı Gönder
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* =========================
+               MESSAGE COUNTER
+            ========================== */
+
+            const messageContent =
+                document.getElementById("messageContent");
+
+            const characterCount =
+                document.getElementById("characterCount");
+
+
+            messageContent.addEventListener(
+                "input",
+                function () {
+
+                    characterCount.textContent =
+                        this.value.length;
+
+                }
+            );
+
+
+            /* =========================
+               SEND TYPE
+            ========================== */
+
+            const sendNowButton =
+                document.getElementById("sendNowButton");
+
+            const scheduleButton =
+                document.getElementById("scheduleButton");
+
+            const scheduleArea =
+                document.getElementById("scheduleArea");
+
+            const sendType =
+                document.getElementById("sendType");
+
+            const scheduledAt =
+                document.getElementById("scheduledAt");
+
+            const submitText =
+                document.getElementById("messageSubmitText");
+
+
+            sendNowButton.addEventListener(
+                "click",
+                function () {
+
+                    sendType.value = "now";
+
+                    scheduleArea.classList.remove("show");
+
+                    scheduledAt.required = false;
+
+                    sendNowButton.classList.add("active");
+                    scheduleButton.classList.remove("active");
+
+                    submitText.textContent =
+                        "Mesajı Gönder";
+
+                }
+            );
+
+
+            scheduleButton.addEventListener(
+                "click",
+                function () {
+
+                    sendType.value = "scheduled";
+
+                    scheduleArea.classList.add("show");
+
+                    scheduledAt.required = true;
+
+                    scheduleButton.classList.add("active");
+                    sendNowButton.classList.remove("active");
+
+                    submitText.textContent =
+                        "Mesajı Planla";
+
+                }
+            );
+
+
+            /* =========================
+               MANUAL PHONE
+            ========================== */
+
+            const phoneNumberToggle =
+                document.getElementById("phoneNumberToggle");
+
+            const phoneNumberArea =
+                document.getElementById("phoneNumberArea");
+
+            const contactSelect =
+                document.getElementById("contactSelect");
+
+
+            phoneNumberToggle.addEventListener(
+                "click",
+                function () {
+
+                    phoneNumberArea.classList.toggle("show");
+
+                    if (phoneNumberArea.classList.contains("show")) {
+
+                        contactSelect.value = "";
+
+                        document
+                            .getElementById("manualPhoneInput")
+                            .focus();
+
+                    }
+
+                }
+            );
+
+
+            /* =========================
+               FILE CONTROL
+            ========================== */
+
+            const attachmentInput =
+                document.getElementById("attachmentInput");
+
+            const fileError =
+                document.getElementById("fileError");
+
+            const fileText =
+                document.getElementById("fileText");
+
+
+            attachmentInput.addEventListener(
+                "change",
+                function () {
+
+                    fileError.textContent = "";
+
+                    const file =
+                        this.files[0];
+
+
+                    if (!file) {
+
+                        fileText.textContent =
+                            "Görsel, PDF veya Belge ekleyin";
+
+                        return;
+
+                    }
+
+
+                    const extension =
+                        file.name
+                            .split(".")
+                            .pop()
+                            .toLowerCase();
+
+
+                    const imageExtensions = [
+                        "jpg",
+                        "jpeg",
+                        "png"
+                    ];
+
+
+                    const documentExtensions = [
+                        "pdf",
+                        "doc",
+                        "docx",
+                        "xls",
+                        "xlsx",
+                        "ppt",
+                        "pptx",
+                        "txt"
+                    ];
+
+
+                    if (imageExtensions.includes(extension)) {
+
+                        const maxSize =
+                            5 * 1024 * 1024;
+
+
+                        if (file.size > maxSize) {
+
+                            fileError.textContent =
+                                "Görseller en fazla 5 MB olabilir.";
+
+                            this.value = "";
+
+                            fileText.textContent =
+                                "Görsel, PDF veya Belge ekleyin";
+
+                            return;
+
+                        }
+
+                    }
+
+                    else if (documentExtensions.includes(extension)) {
+
+                        const maxSize =
+                            100 * 1024 * 1024;
+
+
+                        if (file.size > maxSize) {
+
+                            fileError.textContent =
+                                "Belgeler en fazla 100 MB olabilir.";
+
+                            this.value = "";
+
+                            fileText.textContent =
+                                "Görsel, PDF veya Belge ekleyin";
+
+                            return;
+
+                        }
+
+                    }
+
+                    else {
+
+                        fileError.textContent =
+                            "Bu dosya türü desteklenmiyor.";
+
+                        this.value = "";
+
+                        fileText.textContent =
+                            "Görsel, PDF veya Belge ekleyin";
+
+                        return;
+
+                    }
+
+
+                    fileText.textContent =
+                        file.name;
+
+                }
+            );
+
+
+            /* =========================
+               SUCCESS MODAL
+            ========================== */
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                    <text>
+
+                        const successModalElement =
+                            document.getElementById(
+                                "successModal"
+                            );
+
+                        if (successModalElement) {
+
+                            const successModal =
+                                new bootstrap.Modal(
+                                    successModalElement
+                                );
+
+                            successModal.show();
+
+                        }
+
+                    </text>
+            }
+
+        });
+
+                           function setMinimumScheduleTime() {
+
+            const now = new Date();
+
+            const year = now.getFullYear();
+
+            const month =
+                String(now.getMonth() + 1)
+                    .padStart(2, "0");
+
+            const day =
+                String(now.getDate())
+                    .padStart(2, "0");
+
+            const hours =
+                String(now.getHours())
+                    .padStart(2, "0");
+
+            const minutes =
+                String(now.getMinutes())
+                    .padStart(2, "0");
+
+            scheduledAt.min =
+                `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        setMinimumScheduleTime();
+
+    </script>
+
+}

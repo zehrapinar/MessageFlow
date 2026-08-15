@@ -1,0 +1,409 @@
+﻿@using MessageFlow.Models
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var upcomingMessages =
+        ViewBag.UpcomingMessages as List<Message>
+        ?? new List<Message>();
+
+    var recentSentMessages =
+        ViewBag.RecentSentMessages as List<Message>
+        ?? new List<Message>();
+}
+
+<div class="dashboard-page">
+
+    <!-- ÜST İSTATİSTİK KARTLARI -->
+    <div class="dashboard-stats">
+
+        <div class="dashboard-stat-card stat-planned">
+
+            <div class="dashboard-stat-icon">
+                <i class="bi bi-calendar3"></i>
+            </div>
+
+            <div class="dashboard-stat-label">
+                PLANLANAN
+            </div>
+
+            <div class="dashboard-stat-number">
+                @ViewBag.ScheduledCount
+            </div>
+
+            <div class="dashboard-stat-subtext">
+                Mesaj
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card stat-today">
+
+            <div class="dashboard-stat-icon">
+                <i class="bi bi-clock"></i>
+            </div>
+
+            <div class="dashboard-stat-label">
+                BUGÜN
+            </div>
+
+            <div class="dashboard-stat-number">
+                @ViewBag.TodayCount
+            </div>
+
+            <div class="dashboard-stat-subtext">
+                Mesaj
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card stat-sent">
+
+            <div class="dashboard-stat-icon">
+                <i class="bi bi-send"></i>
+            </div>
+
+            <div class="dashboard-stat-label">
+                GÖNDERİLDİ
+            </div>
+
+            <div class="dashboard-stat-number">
+                @ViewBag.SentCount
+            </div>
+
+            <div class="dashboard-stat-subtext">
+                Mesaj
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card stat-failed">
+
+            <div class="dashboard-stat-icon">
+                <i class="bi bi-x-circle"></i>
+            </div>
+
+            <div class="dashboard-stat-label">
+                BAŞARISIZ
+            </div>
+
+            <div class="dashboard-stat-number">
+                @ViewBag.FailedCount
+            </div>
+
+            <div class="dashboard-stat-subtext">
+                Mesaj
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORTA ALAN -->
+    <div class="dashboard-middle">
+
+        <!-- YAKLAŞAN MESAJLAR -->
+        <div class="dashboard-panel dashboard-upcoming">
+
+            <div class="dashboard-panel-header">
+
+                <h3>
+                    Yaklaşan Mesajlar
+                </h3>
+
+                <a asp-controller="Messages"
+                   asp-action="Scheduled"
+                   class="dashboard-panel-link">
+                    Tümünü Gör
+                </a>
+
+            </div>
+
+
+            @if (upcomingMessages.Count == 0)
+            {
+                <div class="dashboard-empty">
+                    Yaklaşan mesaj bulunmuyor.
+                </div>
+            }
+            else
+            {
+                <div class="dashboard-table-wrapper">
+
+                    <table class="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>KİŞİ</th>
+                                <th>MESAJ</th>
+                                <th>TARİH</th>
+                                <th>SAAT</th>
+                                <th>DURUM</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var message in upcomingMessages)
+                            {
+                                var contactName =
+                                message.Contact != null
+                                ? message.Contact.FullName
+                                : message.RecipientPhone;
+
+                                var initials =
+                                message.Contact != null
+                                ? string.Join("",
+                                message.Contact.FullName
+                                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                .Take(2)
+                                .Select(x => x.Substring(0, 1).ToUpper()))
+                                : "?";
+
+                                <tr>
+
+                                    <td>
+                                        <div class="dashboard-person">
+
+                                            <div class="dashboard-person-avatar">
+                                                @initials
+                                            </div>
+
+                                            <span>
+                                                @contactName
+                                            </span>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="dashboard-message-preview">
+
+                                            @(message.Content.Length > 42
+                                                                                ? message.Content.Substring(0, 42) + "..."
+                                                                                : message.Content)
+
+                                </div>
+                            </td>
+
+                                    <td>
+                                        @message.ScheduledAt?.ToString("dd MMMM yyyy")
+                                    </td>
+
+                                    <td class="dashboard-time">
+                                        @message.ScheduledAt?.ToString("HH:mm")
+                                    </td>
+
+                                    <td>
+                                        <span class="dashboard-status planned">
+                                            Planlandı
+                                        </span>
+                                    </td>
+
+                                </tr>
+                                                }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+        <!-- BUGÜNKÜ GÖNDERİMLER -->
+        <div class="dashboard-summary-card">
+
+            <h3>
+                Bugünkü Gönderimler
+            </h3>
+
+            <div class="dashboard-summary-number">
+                @ViewBag.TodayCount
+            </div>
+
+            <div class="dashboard-summary-caption">
+                Toplam Mesaj
+            </div>
+
+
+            <div class="dashboard-summary-list">
+
+                <div class="dashboard-summary-row">
+
+                    <div>
+                        <span class="summary-dot sent"></span>
+                        Gönderildi
+                    </div>
+
+                    <strong>
+                        @ViewBag.TodaySentCount
+                    </strong>
+
+                </div>
+
+
+                <div class="dashboard-summary-row">
+
+                    <div>
+                        <span class="summary-dot waiting"></span>
+                        Bekliyor
+                    </div>
+
+                    <strong>
+                        @ViewBag.TodayScheduledCount
+                    </strong>
+
+                </div>
+
+
+                <div class="dashboard-summary-row">
+
+                    <div>
+                        <span class="summary-dot failed"></span>
+                        Başarısız
+                    </div>
+
+                    <strong>
+                        @ViewBag.TodayFailedCount
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <a asp-controller="Messages"
+               asp-action="History"
+               class="dashboard-summary-link">
+
+                Detayları Gör
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SON GÖNDERİLEN MESAJLAR -->
+    <div class="dashboard-panel dashboard-recent">
+
+        <div class="dashboard-panel-header">
+
+            <h3>
+                Son Gönderilen Mesajlar
+            </h3>
+
+            <a asp-controller="Messages"
+               asp-action="History"
+               class="dashboard-panel-link">
+                Tümünü Gör
+            </a>
+
+        </div>
+
+
+        @if (recentSentMessages.Count == 0)
+        {
+            <div class="dashboard-empty">
+                Henüz gönderilmiş mesaj bulunmuyor.
+            </div>
+        }
+        else
+        {
+            <div class="dashboard-recent-list">
+
+                @foreach (var message in recentSentMessages)
+                {
+                    var contactName =
+                    message.Contact != null
+                    ? message.Contact.FullName
+                    : message.RecipientPhone;
+
+                    var initials =
+                    message.Contact != null
+                    ? string.Join("",
+                    message.Contact.FullName
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                    .Take(2)
+                    .Select(x => x.Substring(0, 1).ToUpper()))
+                    : "?";
+
+                    <div class="dashboard-recent-item">
+
+                        <div class="dashboard-person">
+
+                            <div class="dashboard-person-avatar">
+                                @initials
+                            </div>
+
+                            <div class="dashboard-recent-person-info">
+
+                                <strong>
+                                    @contactName
+                                </strong>
+
+                                <span>
+                                    @(message.Content.Length > 65
+                                                                ? message.Content.Substring(0, 65) + "..."
+                                                                : message.Content)
+                        </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dashboard-recent-meta">
+
+                            <span class="dashboard-recent-time">
+                                @message.SentAt?.ToString("HH:mm")
+                            </span>
+
+                    @switch (message.Status)
+                            {
+                                case MessageFlow.Models.MessageStatus.Read:
+
+                                    <span class="dashboard-status read">
+                                        <i class="bi bi-check2-all"></i>
+                                        Okundu
+                                    </span>
+
+                                    break;
+
+                                case MessageFlow.Models.MessageStatus.Delivered:
+
+                                    <span class="dashboard-status delivered">
+                                        <i class="bi bi-check2-all"></i>
+                                        Teslim Edildi
+                                    </span>
+
+                                    break;
+
+                                default:
+
+                                    <span class="dashboard-status sent">
+                                        <i class="bi bi-check2"></i>
+                                        Gönderildi
+                                    </span>
+
+                                    break;
+                            }
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>

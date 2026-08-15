@@ -1,0 +1,598 @@
+﻿@model IEnumerable<MessageFlow.Models.Message>
+
+@{
+    ViewData["Title"] = "Geçmiş";
+}
+
+<div class="history-page">
+
+    <div class="history-header">
+        <div>
+            <h2>Mesaj Geçmişi</h2>
+            <p>Geçmiş mesajlarınızı görüntüleyin ve filtreleyin.</p>
+        </div>
+    </div>
+
+    <div class="history-card">
+
+        <!-- SEARCH + FILTER -->
+        <div class="history-toolbar">
+
+            <div class="history-search">
+                <span class="history-search-icon">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text"
+                       id="historySearch"
+                       placeholder="Kişi, telefon veya mesaj ara..." />
+            </div>
+
+            <div class="history-filters">
+
+                <select id="statusFilter"
+                        class="history-filter-select">
+
+                    <option value="">Tüm Durumlar</option>
+                    <option value="sent">Gönderildi</option>
+                    <option value="delivered">Teslim Edildi</option>
+                    <option value="read">Okundu</option>
+                    <option value="failed">Başarısız</option>
+                    <option value="cancelled">İptal Edildi</option>
+
+                </select>
+
+                <select id="dateFilter"
+                        class="history-filter-select">
+
+                    <option value="">Tüm Tarihler</option>
+                    <option value="today">Bugün</option>
+                    <option value="7">Son 7 Gün</option>
+                    <option value="30">Son 30 Gün</option>
+
+                </select>
+
+                <button type="button"
+                        id="clearHistoryFilters"
+                        class="history-clear-btn">
+                    Temizle
+                </button>
+
+            </div>
+
+        </div>
+
+
+        @if (!Model.Any())
+        {
+            <div class="history-empty">
+
+                <div class="history-empty-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <h5>Henüz mesaj geçmişi yok</h5>
+
+                <p>
+                    İşlem gören mesajlar burada görüntülenecek.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Kişi</th>
+                            <th>Telefon</th>
+                            <th>Mesaj</th>
+                            <th>Tarih</th>
+                            <th>Dosya</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+
+                        @foreach (var message in Model)
+                        {
+                            var displayDate =
+                            message.SentAt ??
+                            message.UpdatedAt ??
+                            message.CreatedAt;
+
+                            var contactName =
+                            message.Contact != null
+                            ? message.Contact.FullName
+                            : "Kayıtsız Numara";
+
+                            var initials =
+                            message.Contact != null
+                            ? string.Join("",
+                            message.Contact.FullName
+                            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                            .Take(2)
+                            .Select(x => x.Substring(0, 1).ToUpper()))
+                            : "?";
+
+                            var statusKey = message.Status switch
+                            {
+                                MessageFlow.Models.MessageStatus.Sent => "sent",
+                                MessageFlow.Models.MessageStatus.Delivered => "delivered",
+                                MessageFlow.Models.MessageStatus.Read => "read",
+                                MessageFlow.Models.MessageStatus.Failed => "failed",
+                                MessageFlow.Models.MessageStatus.Cancelled => "cancelled",
+                                _ => ""
+                            };
+
+                            <tr class="history-row"
+                                data-name="@contactName.ToLower()"
+                                data-phone="@message.RecipientPhone"
+                                data-message="@message.Content.ToLower()"
+                                data-status="@statusKey"
+                                data-date="@displayDate.ToString("yyyy-MM-dd")">
+
+                                <td>
+                                    <div class="history-contact">
+
+                                        <div class="history-avatar">
+                                            @initials
+                                        </div>
+
+                                        <strong>
+                                            @contactName
+                                        </strong>
+
+                                    </div>
+                                </td>
+
+                                <td class="history-phone">
+                                    @message.RecipientPhone
+                                </td>
+
+                                <td>
+                                    <div class="history-message"
+                                         title="@message.Content">
+
+                                        @(message.Content.Length > 55
+                                                                        ? message.Content.Substring(0, 55) + "..."
+                                                                        : message.Content)
+
+                            </div>
+                        </td>
+
+                                <td>
+                                    <div class="history-date">
+
+                                        <span>
+                                            @displayDate.ToString("dd.MM.yyyy")
+                                        </span>
+
+                                        <small>
+                                            @displayDate.ToString("HH:mm")
+                                        </small>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                            @if (message.Attachments.Any())
+                                    {
+                                        var attachment =
+                                        message.Attachments.First();
+
+                                        <span class="history-attachment"
+                                              title="@attachment.OriginalName">
+
+                                            <i class="bi bi-paperclip"></i>
+
+                                            @(attachment.OriginalName.Length > 18
+                                                                            ? attachment.OriginalName.Substring(0, 18) + "..."
+                                                                            : attachment.OriginalName)
+
+                            </span>
+                                                        }
+                                    else
+                                    {
+                                        <span class="history-no-file">—</span>
+                                    }
+                                </td>
+
+                                <td>
+
+                                    @switch (message.Status)
+                                    {
+                                        case MessageFlow.Models.MessageStatus.Sent:
+
+                                            <span class="status-badge status-sent">
+                                                <i class="bi bi-check2"></i>
+                                                Gönderildi
+                                            </span>
+                                            break;
+
+                                        case MessageFlow.Models.MessageStatus.Delivered:
+
+                                            <span class="status-badge status-delivered">
+                                                <i class="bi bi-check2-all"></i>
+                                                Teslim Edildi
+                                            </span>
+                                            break;
+
+                                        case MessageFlow.Models.MessageStatus.Read:
+
+                                            <span class="status-badge status-read">
+                                                <i class="bi bi-check2-all"></i>
+                                                Okundu
+                                            </span>
+                                            break;
+
+                                        case MessageFlow.Models.MessageStatus.Failed:
+
+                                            <div class="history-status-actions">
+
+                                                <span class="status-badge status-failed">
+                                                    <i class="bi bi-x-circle"></i>
+                                                    Başarısız
+                                                </span>
+
+                                                @if (!string.IsNullOrWhiteSpace(message.ErrorMessage))
+                                                {
+                                                    <button type="button"
+                                                            class="history-error-detail"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#errorDetailModal"
+                                                            data-error="@message.ErrorMessage">
+
+                                                        Detay
+
+                                                    </button>
+                                                }
+
+                                            </div>
+
+                                            break;
+
+                                        case MessageFlow.Models.MessageStatus.Cancelled:
+
+                                            <span class="status-badge status-cancelled">
+                                                <i class="bi bi-slash-circle"></i>
+                                                İptal Edildi
+                                            </span>
+                                            break;
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="historyNoResult"
+                 class="history-no-result"
+                 style="display:none;">
+
+                <strong>Sonuç bulunamadı</strong>
+                <span>Arama veya filtre kriterlerini değiştirmeyi deneyin.</span>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<div class="modal fade"
+     id="errorDetailModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content mf-modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Gönderim Başarısız
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="history-error-icon">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+
+                <p id="friendlyErrorMessage"
+                   class="history-error-message">
+                </p>
+
+                <details class="history-technical-error">
+
+                    <summary>
+                        Teknik Detayı Göster
+                    </summary>
+
+                    <pre id="technicalErrorMessage"></pre>
+
+                </details>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Kapat
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+                    const errorModal =
+            document.getElementById("errorDetailModal");
+
+        if (errorModal) {
+
+            errorModal.addEventListener(
+                "show.bs.modal",
+                function (event) {
+
+                    const button =
+                        event.relatedTarget;
+
+                    if (!button) return;
+
+                    const error =
+                        button.getAttribute("data-error") || "";
+
+                    const friendlyMessage =
+                        document.getElementById(
+                            "friendlyErrorMessage"
+                        );
+
+                    const technicalMessage =
+                        document.getElementById(
+                            "technicalErrorMessage"
+                        );
+
+
+                    let friendly =
+                        "Mesaj gönderilirken bir hata oluştu.";
+
+
+                    if (error.includes("131030")) {
+
+                        friendly =
+                            "Bu telefon numarası mevcut WhatsApp test hesabının izin verilen alıcı listesinde bulunmuyor.";
+
+                    }
+
+                    else if (
+                        error.includes("131005") ||
+                        error.toLowerCase().includes("access token")
+                    ) {
+
+                        friendly =
+                            "WhatsApp bağlantısının erişim süresi dolmuş veya bağlantı izni geçersiz olabilir.";
+
+                    }
+
+                    else if (
+                        error.toLowerCase().includes("permission")
+                    ) {
+
+                        friendly =
+                            "WhatsApp bağlantısında gerekli izinlerden biri eksik olabilir.";
+
+                    }
+
+
+                    friendlyMessage.textContent =
+                        friendly;
+
+                    technicalMessage.textContent =
+                        error;
+
+                }
+            );
+
+        }
+
+            const searchInput =
+                document.getElementById("historySearch");
+
+            const statusFilter =
+                document.getElementById("statusFilter");
+
+            const dateFilter =
+                document.getElementById("dateFilter");
+
+            const clearButton =
+                document.getElementById("clearHistoryFilters");
+
+            const rows =
+                document.querySelectorAll(".history-row");
+
+            const noResult =
+                document.getElementById("historyNoResult");
+
+
+            function filterHistory() {
+
+                const search =
+                    searchInput.value
+                        .toLocaleLowerCase("tr-TR")
+                        .trim();
+
+                const status =
+                    statusFilter.value;
+
+                const dateValue =
+                    dateFilter.value;
+
+                let visibleCount = 0;
+
+
+                rows.forEach(row => {
+
+                    const name =
+                        row.dataset.name || "";
+
+                    const phone =
+                        row.dataset.phone || "";
+
+                    const message =
+                        row.dataset.message || "";
+
+                    const rowStatus =
+                        row.dataset.status || "";
+
+                    const rowDate =
+                        new Date(row.dataset.date + "T00:00:00");
+
+
+                    const matchesSearch =
+                        !search ||
+                        name.includes(search) ||
+                        phone.includes(search) ||
+                        message.includes(search);
+
+
+                    const matchesStatus =
+                        !status ||
+                        rowStatus === status;
+
+
+                    let matchesDate = true;
+
+
+                    if (dateValue) {
+
+                        const today = new Date();
+
+                        today.setHours(0, 0, 0, 0);
+
+
+                        if (dateValue === "today") {
+
+                            matchesDate =
+                                rowDate.getTime() === today.getTime();
+
+                        }
+                        else {
+
+                            const days =
+                                parseInt(dateValue);
+
+                            const startDate =
+                                new Date(today);
+
+                            startDate.setDate(
+                                startDate.getDate() - days
+                            );
+
+                            matchesDate =
+                                rowDate >= startDate &&
+                                rowDate <= today;
+
+                        }
+
+                    }
+
+
+                    const visible =
+                        matchesSearch &&
+                        matchesStatus &&
+                        matchesDate;
+
+
+                    row.style.display =
+                        visible ? "" : "none";
+
+
+                    if (visible) {
+                        visibleCount++;
+                    }
+
+                });
+
+
+                if (noResult) {
+
+                    noResult.style.display =
+                        visibleCount === 0
+                            ? "flex"
+                            : "none";
+
+                }
+
+            }
+
+
+            searchInput.addEventListener(
+                "input",
+                filterHistory
+            );
+
+            statusFilter.addEventListener(
+                "change",
+                filterHistory
+            );
+
+            dateFilter.addEventListener(
+                "change",
+                filterHistory
+            );
+
+
+            clearButton.addEventListener(
+                "click",
+                function () {
+
+                    searchInput.value = "";
+                    statusFilter.value = "";
+                    dateFilter.value = "";
+
+                    filterHistory();
+
+                    searchInput.focus();
+
+                }
+            );
+
+        });
+
+    </script>
+
+}

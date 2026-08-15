@@ -1,0 +1,132 @@
+﻿@model MessageFlow.Models.Contact
+
+@{
+    ViewData["Title"] = "Yeni Kişi";
+}
+
+<div class="contact-form-page">
+
+    <div class="contact-form-container">
+
+        <div class="contact-form-header">
+
+            <div>
+                <h2>Yeni Kişi</h2>
+                <p>Mesaj göndermek için yeni bir kişi ekleyin.</p>
+            </div>
+
+            <a asp-action="Index"
+               class="contact-form-back">
+
+                ← Kişilere Dön
+
+            </a>
+
+        </div>
+
+
+        <div class="contact-form-card">
+
+            <form asp-action="Create"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="contact-form-summary">
+                </div>
+
+
+                <!-- AD SOYAD -->
+                <div class="contact-form-group">
+
+                    <label asp-for="FullName"
+                           class="contact-form-label">
+
+                        Ad Soyad
+
+                    </label>
+
+                    <div class="contact-input-wrapper">
+
+                        <span class="contact-input-icon">
+                            ♙
+                        </span>
+
+                        <input asp-for="FullName"
+                               class="contact-form-control has-icon"
+                               placeholder="Örn. Ayşe Yılmaz"
+                               autocomplete="name"
+                               oninput="this.value = this.value.replace(/[^a-zA-ZçÇğĞıİöÖşŞüÜ\s]/g, '')" />
+
+                    </div>
+
+                    <span asp-validation-for="FullName"
+                          class="contact-form-error">
+                    </span>
+
+                </div>
+
+
+                <!-- TELEFON -->
+                <div class="contact-form-group">
+
+                    <label asp-for="PhoneNumber"
+                           class="contact-form-label">
+
+                        Telefon Numarası
+
+                    </label>
+
+                    <div class="contact-input-wrapper">
+
+                        <span class="contact-input-icon">
+                            ☎
+                        </span>
+
+                        <input asp-for="PhoneNumber"
+                               class="contact-form-control has-icon"
+                               inputmode="numeric"
+                               maxlength="11"
+                               autocomplete="tel"
+                               placeholder="05555555555"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 11)" />
+
+                    </div>
+
+                    <span asp-validation-for="PhoneNumber"
+                          class="contact-form-error">
+                    </span>
+
+                    <small class="contact-form-help">
+                        Telefon numarasını 0 ile başlayan 11 haneli formatta girin.
+                    </small>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+                <div class="contact-form-actions">
+
+                    <a asp-action="Index"
+                       class="contact-form-cancel">
+
+                        İptal
+
+                    </a>
+
+                    <button type="submit"
+                            class="contact-form-submit">
+
+                        <span>＋</span>
+                        Kişiyi Kaydet
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

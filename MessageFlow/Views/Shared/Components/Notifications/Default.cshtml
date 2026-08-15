@@ -1,0 +1,128 @@
+﻿@model IEnumerable<MessageFlow.Models.MessageLog>
+
+@{
+    var notifications = Model.ToList();
+}
+
+<div class="dropdown">
+
+    <button type="button"
+            class="mf-icon-button mf-notification-button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Bildirimler">
+
+        <i class="bi bi-bell"></i>
+
+        @if (notifications.Any())
+        {
+            <span class="mf-notification-dot"></span>
+        }
+
+    </button>
+
+
+    <div class="dropdown-menu dropdown-menu-end mf-notification-dropdown">
+
+        <div class="mf-notification-header">
+
+            <strong>Bildirimler</strong>
+
+            <span>
+                Son @notifications.Count
+            </span>
+
+        </div>
+
+
+        @if (!notifications.Any())
+        {
+            <div class="mf-notification-empty">
+
+                <i class="bi bi-bell"></i>
+
+                <span>
+                    Henüz bildirim yok.
+                </span>
+
+            </div>
+        }
+        else
+        {
+            foreach (var log in notifications)
+            {
+                var person =
+                log.Message?.Contact?.FullName
+                ?? log.Message?.RecipientPhone
+                ?? "Bilinmeyen alıcı";
+
+                var icon = log.Status switch
+                {
+                    MessageFlow.Models.MessageStatus.Sent
+                    => "bi-send",
+
+                    MessageFlow.Models.MessageStatus.Delivered
+                    => "bi-check2-circle",
+
+                    MessageFlow.Models.MessageStatus.Read
+                    => "bi-check2-all",
+
+                    MessageFlow.Models.MessageStatus.Failed
+                    => "bi-x-circle",
+
+                    _ => "bi-bell"
+                };
+
+                var notificationText = log.Status switch
+                {
+                    MessageFlow.Models.MessageStatus.Sent
+                    => $"{person} adlı kişiye planladığınız mesaj gönderildi.",
+
+                    MessageFlow.Models.MessageStatus.Delivered
+                    => $"{person} adlı kişiye gönderdiğiniz mesaj teslim edildi.",
+
+                    MessageFlow.Models.MessageStatus.Read
+                    => $"{person} adlı kişiye gönderdiğiniz mesaj okundu.",
+
+                    MessageFlow.Models.MessageStatus.Failed
+                    => $"{person} adlı kişiye planladığınız mesaj gönderilemedi.",
+
+                    _ => log.Description ?? "Mesaj durumu güncellendi."
+                };
+
+                var statusClass =
+                log.Status == MessageFlow.Models.MessageStatus.Failed
+                ? "failed"
+                : "success";
+
+                <div class="mf-notification-item">
+
+                    <div class="mf-notification-icon @statusClass">
+
+                        <i class="bi @icon"></i>
+
+                    </div>
+
+                    <div class="mf-notification-content">
+
+                        <strong>
+                            @person
+                        </strong>
+
+                        <span>
+                            @notificationText
+                        </span>
+
+                        <small>
+                            @log.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                        </small>
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+</div>

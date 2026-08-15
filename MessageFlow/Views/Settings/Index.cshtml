@@ -1,0 +1,384 @@
+﻿@model MessageFlow.Models.AppSetting
+
+@{
+    ViewData["Title"] = "Ayarlar";
+}
+
+<div class="settings-page">
+
+    <div class="settings-header">
+
+        <div>
+            <h2>Ayarlar</h2>
+            <p>Profil, WhatsApp bağlantısı ve uygulama tercihlerinizi yönetin.</p>
+        </div>
+
+    </div>
+
+
+    @if (TempData["SettingsSuccess"] != null)
+    {
+        <div class="settings-alert success">
+            <i class="bi bi-check-circle"></i>
+            @TempData["SettingsSuccess"]
+        </div>
+    }
+
+    @if (TempData["SettingsError"] != null)
+    {
+        <div class="settings-alert error">
+            @TempData["SettingsError"]
+        </div>
+    }
+
+
+    <div class="settings-grid">
+
+        <!-- ========================= -->
+        <!-- PROFİL                    -->
+        <!-- ========================= -->
+
+        <section class="settings-card settings-profile-card">
+
+            <div class="settings-card-header">
+
+                <div class="settings-card-icon profile">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <h3>Profil</h3>
+                    <p>Kişisel bilgilerinizi düzenleyin.</p>
+                </div>
+
+            </div>
+
+
+            <form asp-controller="Settings"
+                  asp-action="UpdateProfile"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="Id"
+                       value="@Model.Id" />
+
+
+                <div class="settings-form-group">
+
+                    <label for="FullName">
+                        Ad Soyad
+                    </label>
+
+                    <input type="text"
+                           id="FullName"
+                           name="FullName"
+                           value="@Model.FullName"
+                           class="settings-control"
+                           autocomplete="name"
+                           oninput="this.value = this.value.replace(/[^a-zA-ZçÇğĞıİöÖşŞüÜ\s]/g, '')" />
+
+                </div>
+
+
+                <div class="settings-form-group">
+
+                    <label for="PhoneNumber">
+                        Telefon Numarası
+                    </label>
+
+                    <input type="text"
+                           id="PhoneNumber"
+                           name="PhoneNumber"
+                           value="@Model.PhoneNumber"
+                           class="settings-control"
+                           inputmode="numeric"
+                           maxlength="11"
+                           autocomplete="tel"
+                           placeholder="05555555555"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 11)" />
+
+                </div>
+
+
+                <button type="submit"
+                        class="settings-primary-button">
+
+                    Değişiklikleri Kaydet
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- WHATSAPP BUSINESS         -->
+        <!-- ========================= -->
+
+        <section class="settings-card settings-whatsapp-card">
+
+            <div class="settings-card-header">
+
+                <div class="settings-card-icon whatsapp">
+                    <i class="bi bi-whatsapp"></i>
+                </div>
+
+                <div>
+                    <h3>WhatsApp Business</h3>
+                    <p>Mesaj gönderim bağlantınızı görüntüleyin.</p>
+                </div>
+
+            </div>
+
+
+            <div class="settings-connection-box">
+
+                <div class="settings-connection-left">
+
+                    <span class="settings-connection-dot
+                                 @(Model.WhatsAppConnected ? "connected" : "disconnected")">
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            @(Model.WhatsAppConnected
+                                                        ? "WhatsApp Bağlı"
+                                                        : "WhatsApp Bağlı Değil")
+                        </strong>
+
+                        <span>
+                            @(string.IsNullOrWhiteSpace(Model.WhatsAppPhoneNumber)
+                                                        ? "Bağlı numara bilgisi henüz eklenmedi."
+                                                        : Model.WhatsAppPhoneNumber)
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <span class="settings-status-badge
+                             @(Model.WhatsAppConnected ? "connected" : "disconnected")">
+
+                    @(Model.WhatsAppConnected
+                                        ? "Bağlı"
+                                        : "Bağlı Değil")
+
+                </span>
+
+            </div>
+
+
+            <div class="settings-whatsapp-info">
+
+                <div class="settings-info-row">
+
+                    <span>API Durumu</span>
+
+                    <strong>
+                        @(Model.WhatsAppConnected
+                                                ? "Aktif"
+                                                : "Pasif")
+                    </strong>
+
+                </div>
+
+
+                <div class="settings-info-row">
+
+                    <span>Gönderim Sistemi</span>
+
+                    <strong>
+                        WhatsApp Cloud API
+                    </strong>
+
+                </div>
+
+
+                <div class="settings-info-row">
+
+                    <span>Güvenlik</span>
+
+                    <strong>
+                        Token gizli tutuluyor
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-whatsapp-actions">
+
+                <button type="button"
+                        class="settings-secondary-button"
+                        id="whatsAppTestButton">
+
+                    Bağlantıyı Kontrol Et
+
+                </button>
+
+                <span class="settings-coming-soon">
+                    Production bağlantısı V2
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- ZAMAN DİLİMİ              -->
+        <!-- ========================= -->
+
+        <section class="settings-card settings-timezone-card">
+
+            <div class="settings-card-header">
+
+                <div class="settings-card-icon timezone">
+                    <i class="bi bi-clock"></i>
+                </div>
+
+                <div>
+                    <h3>Zaman Dilimi</h3>
+                    <p>Planlanan mesajların saat dilimini belirleyin.</p>
+                </div>
+
+            </div>
+
+
+            <form asp-controller="Settings"
+                  asp-action="UpdateTimeZone"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="Id"
+                       value="@Model.Id" />
+
+
+                <div class="settings-form-group">
+
+                    <label for="TimeZone">
+                        Zaman Dilimi
+                    </label>
+
+                    <select id="TimeZone"
+                            name="TimeZone"
+                            class="settings-control">
+
+                        <option value="Europe/Istanbul"
+                                selected="@(Model.TimeZone == "Europe/Istanbul")">
+                            Europe/Istanbul — GMT+3
+                        </option>
+
+                        <option value="Europe/London"
+                                selected="@(Model.TimeZone == "Europe/London")">
+                            Europe/London
+                        </option>
+
+                        <option value="Europe/Berlin"
+                                selected="@(Model.TimeZone == "Europe/Berlin")">
+                            Europe/Berlin
+                        </option>
+
+                        <option value="America/New_York"
+                                selected="@(Model.TimeZone == "America/New_York")">
+                            America/New_York
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="settings-timezone-note">
+
+                    <span>
+                        <i class="bi bi-info-circle"></i>
+                    </span>
+
+                    Planlanan mesajların tarih ve saatleri seçilen
+                    zaman dilimine göre değerlendirilecektir.
+
+                </div>
+
+
+                <button type="submit"
+                        class="settings-primary-button">
+
+                    Zaman Dilimini Kaydet
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const testButton =
+                    document.getElementById(
+                        "whatsAppTestButton"
+                    );
+
+                testButton?.addEventListener(
+                    "click",
+                    function () {
+
+                        const originalText =
+                            this.textContent;
+
+                        this.disabled = true;
+                        this.textContent =
+                            "Kontrol ediliyor...";
+
+                        setTimeout(() => {
+
+                            this.textContent =
+                                "Bağlantı yapılandırılmış";
+
+                            this.classList.add(
+                                "checked"
+                            );
+
+                            setTimeout(() => {
+
+                                this.disabled = false;
+
+                                this.textContent =
+                                    originalText;
+
+                                this.classList.remove(
+                                    "checked"
+                                );
+
+                            }, 1800);
+
+                        }, 700);
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+}

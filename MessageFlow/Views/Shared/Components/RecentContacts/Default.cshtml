@@ -1,0 +1,48 @@
+﻿@model IEnumerable<MessageFlow.Models.Contact>
+
+<div class="mf-sidebar-section">
+
+    <div class="mf-sidebar-title">
+        SON KİŞİLER
+    </div>
+
+    <div class="mf-recent-list">
+
+        @if (!Model.Any())
+        {
+            <div class="mf-recent-empty">
+                Henüz mesajlaşılan kişi yok.
+            </div>
+        }
+        else
+        {
+            @foreach (var contact in Model)
+            {
+                var initials =
+                string.Join("",
+                contact.FullName
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                .Take(2)
+                .Select(x => x.Substring(0, 1).ToUpper()));
+
+                <a asp-controller="Contacts"
+                   asp-action="Edit"
+                   asp-route-id="@contact.Id"
+                   class="mf-recent-item">
+
+                    <div class="mf-recent-avatar">
+                        @initials
+                    </div>
+
+                    <div class="mf-recent-content">
+                        <strong>@contact.FullName</strong>
+                        <span>@contact.PhoneNumber</span>
+                    </div>
+
+                </a>
+            }
+        }
+
+    </div>
+
+</div>

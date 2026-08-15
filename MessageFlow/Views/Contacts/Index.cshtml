@@ -1,0 +1,400 @@
+﻿@model IEnumerable<MessageFlow.Models.Contact>
+
+@{
+    ViewData["Title"] = "Kişiler";
+}
+
+<div class="contacts-page">
+
+    <div class="contacts-header">
+
+        <div>
+            <h2>Kişiler</h2>
+            <p>Kayıtlı kişilerinizi yönetin.</p>
+        </div>
+
+        <a asp-action="Create"
+           class="contacts-add-button">
+
+            <i class="bi bi-person-plus"></i>
+            <span>Kişi Ekle</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="contacts-card">
+
+        <div class="contacts-toolbar">
+
+            <div class="contacts-search">
+
+                <span class="contacts-search-icon">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text"
+                       id="contactsSearch"
+                       placeholder="Ad veya telefon ara..." />
+
+            </div>
+
+            <div class="contacts-count">
+                @Model.Count() kişi
+            </div>
+
+        </div>
+
+
+        @if (!Model.Any())
+        {
+            <div class="contacts-empty">
+
+                <div class="contacts-empty-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <h5>Henüz kayıtlı kişi yok</h5>
+
+                <p>
+                    Mesaj göndermek için ilk kişinizi ekleyebilirsiniz.
+                </p>
+
+                <a asp-action="Create"
+                   class="contacts-empty-button">
+
+                    <i class="bi bi-person-plus"></i>
+                    Kişi Ekle
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="contacts-table-wrapper">
+
+                <table class="contacts-table">
+
+                    <thead>
+                        <tr>
+                            <th>KİŞİ</th>
+                            <th>TELEFON NUMARASI</th>
+                            <th>İŞLEMLER</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var contact in Model)
+                        {
+                            var initials =
+                            string.Join("",
+                            contact.FullName
+                            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                            .Take(2)
+                            .Select(x => x.Substring(0, 1).ToUpper()));
+
+                            <tr class="contact-row"
+                                data-name="@contact.FullName.ToLower()"
+                                data-phone="@contact.PhoneNumber">
+
+                                <td>
+
+                                    <div class="contacts-person">
+
+                                        <div class="contacts-avatar">
+                                            @initials
+                                        </div>
+
+                                        <strong>
+                                            @contact.FullName
+                                        </strong>
+
+                                    </div>
+
+                                </td>
+
+                                <td class="contacts-phone">
+                                    @contact.PhoneNumber
+                                </td>
+
+                                <td>
+
+                                    <div class="contacts-actions">
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@contact.Id"
+                                           class="contacts-action edit">
+
+                                            <i class="bi bi-pencil"></i>
+                                            Düzenle
+
+                                        </a>
+
+                                        <button type="button"
+                                                class="contacts-action delete"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal"
+                                                data-contact-id="@contact.Id"
+                                                data-contact-name="@contact.FullName">
+
+                                            <i class="bi bi-trash"></i>
+                                            Sil
+
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div id="contactsNoResult"
+                 class="contacts-no-result"
+                 style="display:none;">
+
+                <strong>Sonuç bulunamadı</strong>
+
+                <span>
+                    Arama kriterinizi değiştirmeyi deneyin.
+                </span>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+<!-- ========================== -->
+<!-- DELETE MODAL               -->
+<!-- ========================== -->
+
+<div class="modal fade"
+     id="deleteModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content mf-modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Kişiyi Sil
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    <strong id="contactName"></strong>
+                    adlı kişiyi silmek istediğinize emin misiniz?
+                </p>
+
+                <p class="text-muted mb-0">
+                    Bu işlem geri alınamaz.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Vazgeç
+
+                </button>
+
+                <form id="deleteForm"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        Evet, Sil
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                /* =========================
+                   SEARCH
+                ========================== */
+
+                const searchInput =
+                    document.getElementById(
+                        "contactsSearch"
+                    );
+
+                const rows =
+                    document.querySelectorAll(
+                        ".contact-row"
+                    );
+
+                const noResult =
+                    document.getElementById(
+                        "contactsNoResult"
+                    );
+
+
+                function normalize(value) {
+
+                    return (value || "")
+                        .toLocaleLowerCase("tr-TR")
+                        .trim();
+
+                }
+
+
+                function filterContacts() {
+
+                    const search =
+                        normalize(searchInput?.value);
+
+                    let visibleCount = 0;
+
+
+                    rows.forEach(row => {
+
+                        const name =
+                            normalize(
+                                row.dataset.name
+                            );
+
+                        const phone =
+                            normalize(
+                                row.dataset.phone
+                            );
+
+
+                        const visible =
+                            !search ||
+                            name.includes(search) ||
+                            phone.includes(search);
+
+
+                        row.style.display =
+                            visible ? "" : "none";
+
+
+                        if (visible) {
+                            visibleCount++;
+                        }
+
+                    });
+
+
+                    if (noResult) {
+
+                        noResult.style.display =
+                            visibleCount === 0
+                                ? "flex"
+                                : "none";
+
+                    }
+
+                }
+
+
+                searchInput?.addEventListener(
+                    "input",
+                    filterContacts
+                );
+
+
+                /* =========================
+                   DELETE MODAL
+                ========================== */
+
+                const deleteModal =
+                    document.getElementById(
+                        "deleteModal"
+                    );
+
+
+                if (deleteModal) {
+
+                    deleteModal.addEventListener(
+                        "show.bs.modal",
+                        function (event) {
+
+                            const button =
+                                event.relatedTarget;
+
+                            if (!button) return;
+
+
+                            const contactId =
+                                button.getAttribute(
+                                    "data-contact-id"
+                                );
+
+                            const contactName =
+                                button.getAttribute(
+                                    "data-contact-name"
+                                );
+
+
+                            document.getElementById(
+                                "contactName"
+                            ).textContent =
+                                contactName;
+
+
+                            document.getElementById(
+                                "deleteForm"
+                            ).action =
+                                "/Contacts/Delete/" +
+                                contactId;
+
+                        }
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+}

@@ -1,0 +1,717 @@
+﻿@model IEnumerable<MessageFlow.Models.Message>
+
+@{
+    ViewData["Title"] = "Planlanan Mesajlar";
+}
+
+<div class="scheduled-page">
+
+    <!-- MESAJLAR -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="scheduled-alert success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["InfoMessage"] != null)
+    {
+        <div class="scheduled-alert info">
+            @TempData["InfoMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="scheduled-alert error">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+
+    <!-- HEADER -->
+    <div class="scheduled-header">
+
+        <h2>
+            Planlanan Mesajlar
+        </h2>
+
+        <span class="scheduled-count">
+            @Model.Count() planlandı
+        </span>
+
+    </div>
+
+
+    <!-- CARD -->
+    <div class="scheduled-card">
+
+        <!-- SEARCH + FILTERS -->
+        <div class="scheduled-toolbar">
+
+            <div class="scheduled-search">
+
+                <span class="scheduled-search-icon">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text"
+                       id="scheduledSearch"
+                       placeholder="Ara..." />
+
+            </div>
+
+
+            <div class="scheduled-filters">
+
+                <select id="scheduledDateFilter"
+                        class="scheduled-filter">
+
+                    <option value="">
+                        Tüm Tarihler
+                    </option>
+
+                    <option value="today">
+                        Bugün
+                    </option>
+
+                    <option value="tomorrow">
+                        Yarın
+                    </option>
+
+                    <option value="7">
+                        Sonraki 7 Gün
+                    </option>
+
+                    <option value="30">
+                        Sonraki 30 Gün
+                    </option>
+
+                </select>
+
+
+                <select id="scheduledStatusFilter"
+                        class="scheduled-filter">
+
+                    <option value="">
+                        Tüm Durumlar
+                    </option>
+
+                    <option value="scheduled">
+                        Planlandı
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        @if (!Model.Any())
+        {
+            <div class="scheduled-empty">
+
+                <div class="scheduled-empty-icon">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+
+                <h5>
+                    Henüz planlanmış mesaj yok
+                </h5>
+
+                <p>
+                    Planladığınız mesajlar burada görüntülenecek.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="scheduled-table-wrapper">
+
+                <table class="scheduled-table">
+
+                    <thead>
+                        <tr>
+                            <th>KİŞİ</th>
+                            <th>MESAJ</th>
+                            <th>TARİH</th>
+                            <th>SAAT</th>
+                            <th>DURUM</th>
+                            <th>İŞLEMLER</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scheduledTableBody">
+
+                        @foreach (var message in Model)
+                        {
+                            var contactName =
+                            message.Contact != null
+                            ? message.Contact.FullName
+                            : "Kayıtsız Numara";
+
+                            var initials =
+                            message.Contact != null
+                            ? string.Join("",
+                            message.Contact.FullName
+                            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                            .Take(2)
+                            .Select(x => x.Substring(0, 1).ToUpper()))
+                            : "?";
+
+                            var scheduledDate =
+                            message.ScheduledAt?.ToString("yyyy-MM-dd") ?? "";
+
+                            <tr class="scheduled-row"
+                                data-name="@contactName.ToLower()"
+                                data-phone="@message.RecipientPhone"
+                                data-message="@message.Content.ToLower()"
+                                data-date="@scheduledDate"
+                                data-status="scheduled">
+
+                                <!-- KİŞİ -->
+                                <td>
+
+                                    <div class="scheduled-person">
+
+                                        <div class="scheduled-avatar">
+                                            @initials
+                                        </div>
+
+                                        <div class="scheduled-person-info">
+
+                                            <strong>
+                                                @contactName
+                                            </strong>
+
+                                            <span>
+                                                @message.RecipientPhone
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- MESAJ -->
+                                <td>
+
+                                    <div class="scheduled-message"
+                                         title="@message.Content">
+
+                                        @(message.Content.Length > 35
+                                                                        ? message.Content.Substring(0, 35) + "..."
+                                                                        : message.Content)
+
+                            </div>
+
+                            @if (message.Attachments.Any())
+                                    {
+                                        <div class="scheduled-attachment">
+                                            <i class="bi bi-paperclip"></i>
+                                            @message.Attachments.First().OriginalName
+                                        </div>
+                                    }
+
+                                </td>
+
+
+                                <!-- TARİH -->
+                                <td>
+
+                                    @message.ScheduledAt?.ToString("dd MMMM yyyy")
+
+                                </td>
+
+
+                                <!-- SAAT -->
+                                <td class="scheduled-time">
+
+                                    @message.ScheduledAt?.ToString("HH:mm")
+
+                                </td>
+
+
+                                <!-- DURUM -->
+                                <td>
+
+                                    <span class="scheduled-status">
+                                        Planlandı
+                                    </span>
+
+                                </td>
+
+
+                                <!-- İŞLEMLER -->
+                                <td>
+
+                                    <div class="scheduled-actions">
+
+                                        <a asp-action="EditScheduled"
+                                           asp-route-id="@message.Id"
+                                           class="scheduled-action edit">
+
+                                            <i class="bi bi-pencil"></i>
+                                            Düzenle
+
+                                        </a>
+
+
+                                        <button type="button"
+                                                class="scheduled-action cancel"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#cancelModal"
+                                                data-message-id="@message.Id">
+
+                                            <i class="bi bi-x-circle"></i>
+                                            İptal
+
+                                        </button>
+
+
+                                        <button type="button"
+                                                class="scheduled-action send"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#sendNowModal"
+                                                data-message-id="@message.Id">
+
+                                            <i class="bi bi-send"></i>
+                                            Şimdi
+
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div id="scheduledNoResult"
+                 class="scheduled-no-result"
+                 style="display:none;">
+
+                <strong>
+                    Sonuç bulunamadı
+                </strong>
+
+                <span>
+                    Arama veya filtre kriterlerini değiştirmeyi deneyin.
+                </span>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+<!-- ========================== -->
+<!-- İPTAL MODAL                -->
+<!-- ========================== -->
+
+<div class="modal fade"
+     id="cancelModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content mf-modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Mesajı İptal Et
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    Bu planlanmış mesajı iptal etmek
+                    istediğinize emin misiniz?
+                </p>
+
+                <p class="text-muted mb-0">
+                    İptal edilen mesaj gönderilmeyecektir.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Vazgeç
+
+                </button>
+
+                <form id="cancelForm"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        Evet, İptal Et
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================== -->
+<!-- ŞİMDİ GÖNDER MODAL         -->
+<!-- ========================== -->
+
+<div class="modal fade"
+     id="sendNowModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content mf-modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Mesajı Şimdi Gönder
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    Bu mesajı planlanan zamanı beklemeden
+                    şimdi göndermek istediğinize emin misiniz?
+                </p>
+
+                <p class="text-muted mb-0">
+                    Onayladığınızda mesaj gönderim işlemine alınacaktır.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Vazgeç
+
+                </button>
+
+                <form id="sendNowForm"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        Evet, Şimdi Gönder
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput =
+                document.getElementById("scheduledSearch");
+
+            const dateFilter =
+                document.getElementById("scheduledDateFilter");
+
+            const statusFilter =
+                document.getElementById("scheduledStatusFilter");
+
+            const rows =
+                document.querySelectorAll(".scheduled-row");
+
+            const noResult =
+                document.getElementById("scheduledNoResult");
+
+
+            function normalize(value) {
+
+                return (value || "")
+                    .toLocaleLowerCase("tr-TR")
+                    .trim();
+
+            }
+
+
+            function filterScheduled() {
+
+                const search =
+                    normalize(searchInput?.value);
+
+                const dateValue =
+                    dateFilter?.value || "";
+
+                const statusValue =
+                    statusFilter?.value || "";
+
+                let visibleCount = 0;
+
+
+                rows.forEach(row => {
+
+                    const name =
+                        normalize(row.dataset.name);
+
+                    const phone =
+                        normalize(row.dataset.phone);
+
+                    const message =
+                        normalize(row.dataset.message);
+
+                    const rowStatus =
+                        row.dataset.status || "";
+
+                    const rowDate =
+                        row.dataset.date
+                            ? new Date(row.dataset.date + "T00:00:00")
+                            : null;
+
+
+                    const matchesSearch =
+                        !search ||
+                        name.includes(search) ||
+                        phone.includes(search) ||
+                        message.includes(search);
+
+
+                    const matchesStatus =
+                        !statusValue ||
+                        rowStatus === statusValue;
+
+
+                    let matchesDate = true;
+
+
+                    if (dateValue && rowDate) {
+
+                        const today =
+                            new Date();
+
+                        today.setHours(0, 0, 0, 0);
+
+
+                        if (dateValue === "today") {
+
+                            matchesDate =
+                                rowDate.getTime() ===
+                                today.getTime();
+
+                        }
+                        else if (dateValue === "tomorrow") {
+
+                            const tomorrow =
+                                new Date(today);
+
+                            tomorrow.setDate(
+                                tomorrow.getDate() + 1
+                            );
+
+                            matchesDate =
+                                rowDate.getTime() ===
+                                tomorrow.getTime();
+
+                        }
+                        else {
+
+                            const days =
+                                parseInt(dateValue);
+
+                            const endDate =
+                                new Date(today);
+
+                            endDate.setDate(
+                                endDate.getDate() + days
+                            );
+
+                            matchesDate =
+                                rowDate >= today &&
+                                rowDate <= endDate;
+
+                        }
+
+                    }
+
+
+                    const visible =
+                        matchesSearch &&
+                        matchesStatus &&
+                        matchesDate;
+
+
+                    row.style.display =
+                        visible ? "" : "none";
+
+
+                    if (visible) {
+                        visibleCount++;
+                    }
+
+                });
+
+
+                if (noResult) {
+
+                    noResult.style.display =
+                        visibleCount === 0
+                            ? "flex"
+                            : "none";
+
+                }
+
+            }
+
+
+            searchInput?.addEventListener(
+                "input",
+                filterScheduled
+            );
+
+            dateFilter?.addEventListener(
+                "change",
+                filterScheduled
+            );
+
+            statusFilter?.addEventListener(
+                "change",
+                filterScheduled
+            );
+
+
+            /* ========================= */
+            /* CANCEL MODAL              */
+            /* ========================= */
+
+            const cancelModal =
+                document.getElementById("cancelModal");
+
+            if (cancelModal) {
+
+                cancelModal.addEventListener(
+                    "show.bs.modal",
+                    function (event) {
+
+                        const button =
+                            event.relatedTarget;
+
+                        if (!button) return;
+
+                        const messageId =
+                            button.getAttribute(
+                                "data-message-id"
+                            );
+
+                        const cancelForm =
+                            document.getElementById(
+                                "cancelForm"
+                            );
+
+                        cancelForm.action =
+                            "/Messages/CancelScheduled/" +
+                            messageId;
+
+                    });
+
+            }
+
+
+            /* ========================= */
+            /* SEND NOW MODAL            */
+            /* ========================= */
+
+            const sendNowModal =
+                document.getElementById("sendNowModal");
+
+            if (sendNowModal) {
+
+                sendNowModal.addEventListener(
+                    "show.bs.modal",
+                    function (event) {
+
+                        const button =
+                            event.relatedTarget;
+
+                        if (!button) return;
+
+                        const messageId =
+                            button.getAttribute(
+                                "data-message-id"
+                            );
+
+                        const sendNowForm =
+                            document.getElementById(
+                                "sendNowForm"
+                            );
+
+                        sendNowForm.action =
+                            "/Messages/SendNow/" +
+                            messageId;
+
+                    });
+
+            }
+
+        });
+
+    </script>
+
+}
