@@ -1,0 +1,1317 @@
+﻿@{
+    ViewData["Title"] = "WhatsApp Mesaj Planlama";
+    Layout = "_LandingLayout";
+}
+
+<div class="landing-site">
+
+    <!-- ================================================= -->
+    <!-- NAVBAR                                            -->
+    <!-- ================================================= -->
+
+    <header class="landing-header">
+
+        <div class="landing-container landing-navbar">
+
+            <a href="#home"
+               class="landing-logo">
+
+                <span class="landing-logo-icon">
+                    <i class="bi bi-chat-fill"></i>
+                </span>
+
+                <span>
+                    Message<span>Flow</span>
+                </span>
+
+            </a>
+
+
+            <nav class="landing-nav">
+
+                <a href="#features">
+                    Özellikler
+                </a>
+
+                <a href="#how-it-works">
+                    Nasıl Çalışır?
+                </a>
+
+                <a href="#about">
+                    Hakkında
+                </a>
+
+            </nav>
+
+
+            <div class="landing-navbar-actions">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="landing-login">
+
+                    Giriş Yap
+
+                </a>
+
+                <a href="#start"
+                   class="landing-start-button">
+
+                    Başlayın
+
+                </a>
+
+            </div>
+
+
+            <button type="button"
+                    class="landing-menu-button"
+                    id="landingMenuButton"
+                    aria-label="Menüyü aç">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="landing-mobile-nav"
+             id="landingMobileNav">
+
+           
+
+            <a href="#features">
+                Özellikler
+            </a>
+
+            <a href="#how-it-works">
+                Nasıl Çalışır?
+            </a>
+
+            <a href="#about">
+                Hakkında
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="landing-mobile-login">
+
+                Giriş Yap
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- ================================================= -->
+        <!-- HERO                                              -->
+        <!-- ================================================= -->
+
+        <section id="home"
+                 class="landing-hero">
+
+            <div class="landing-container landing-hero-grid">
+
+                <div class="landing-hero-content reveal">
+
+                    <div class="landing-eyebrow">
+
+                        <span></span>
+
+                        WhatsApp Mesaj Yönetimi
+
+                    </div>
+
+
+                    <h1>
+
+                        Mesajlarını
+                        <br />
+
+                        doğru zamanda,
+                        <br />
+
+                        <span>
+                            zahmetsizce
+                        </span>
+
+                        gönder.
+
+                    </h1>
+
+
+                    <p class="landing-hero-description">
+
+                        WhatsApp mesajlarını anında gönder,
+                        ileri bir tarihe planla ve tüm gönderim
+                        sürecini tek yerden yönet.
+
+                    </p>
+
+
+                    <div class="landing-hero-actions">
+
+                        <a href="#how-it-works"
+                           class="landing-primary-button">
+
+                            Mesaj Planlamaya Başla
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+
+                        <a href="#how-it-works"
+                           class="landing-secondary-button">
+
+                            Nasıl Çalışır?
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HERO PRODUCT MOCKUP -->
+
+                <div class="landing-hero-visual reveal reveal-delay-1">
+
+                    <div class="landing-product-glow">
+                    </div>
+
+
+                    <div class="landing-dashboard-mockup floating">
+
+                        <div class="mockup-topbar">
+
+                            <div class="mockup-brand">
+
+                                <i class="bi bi-chat-fill"></i>
+
+                                MessageFlow
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mockup-body">
+
+                            <div class="mockup-sidebar">
+
+                                <span>
+                                    <i class="bi bi-grid"></i>
+                                    Panel
+                                </span>
+
+                                <span class="active">
+                                    <i class="bi bi-chat-left-text"></i>
+                                    Yeni Mesaj
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-calendar3"></i>
+                                    Planlanan
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-clock-history"></i>
+                                    Geçmiş
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-people"></i>
+                                    Kişiler
+                                </span>
+
+                            </div>
+
+
+                            <div class="mockup-content">
+
+                                <div class="mockup-stats">
+
+                                    <div>
+                                        <strong>23</strong>
+                                        <span>Gönderildi</span>
+                                    </div>
+
+                                    <div>
+                                        <strong>4</strong>
+                                        <span>Planlanan</span>
+                                    </div>
+
+                                    <div>
+                                        <strong>1</strong>
+                                        <span>Başarısız</span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="mockup-title">
+                                    Son Mesajlar
+                                </div>
+
+
+                                <div class="mockup-message">
+
+                                    <span class="mockup-avatar">
+                                        AY
+                                    </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Ayşe Yılmaz
+                                        </strong>
+
+                                        <span>
+                                            Görüşme için teşekkürler!
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="mockup-message">
+
+                                    <span class="mockup-avatar">
+                                        MK
+                                    </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Mehmet Kaya
+                                        </strong>
+
+                                        <span>
+                                            Dosyayı aldım, inceliyorum.
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="mockup-message">
+
+                                    <span class="mockup-avatar">
+                                        ED
+                                    </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Elif Demir
+                                        </strong>
+
+                                        <span>
+                                            Randevunuz onaylandı.
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-notification-card">
+
+                        <span>
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Mesaj Gönderildi
+                            </strong>
+
+                            <small>
+                                Ayşe Yılmaz · az önce
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-stat-card">
+
+                        <small>
+                            Bugün
+                        </small>
+
+                        <strong>
+                            8
+                        </strong>
+
+                        <span>
+                            mesaj gönderildi
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- FEATURES                                          -->
+        <!-- ================================================= -->
+
+        <section id="features"
+                 class="landing-section landing-features">
+
+            <div class="landing-container">
+
+                <div class="landing-section-heading reveal">
+
+                    <span class="landing-section-badge">
+                        Özellikler
+                    </span>
+
+                    <h2>
+                        Mesaj yönetimini kolaylaştıran her şey
+                    </h2>
+
+                    <p>
+                        WhatsApp iletişimini tek bir noktadan
+                        planlayın, yönetin ve takip edin.
+                    </p>
+
+                </div>
+
+
+                <div class="landing-feature-grid">
+
+                    <article class="landing-feature-card reveal">
+
+                        <div class="landing-feature-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+
+                        <h3>
+                            Mesaj Planlama
+                        </h3>
+
+                        <p>
+                            Mesajlarınızı istediğiniz tarih ve saat
+                            için önceden hazırlayın.
+                        </p>
+
+                    </article>
+
+
+                    <article class="landing-feature-card reveal reveal-delay-1">
+
+                        <div class="landing-feature-icon">
+                            <i class="bi bi-send"></i>
+                        </div>
+
+                        <h3>
+                            Anında Gönderim
+                        </h3>
+
+                        <p>
+                            Hazırladığınız mesajı beklemeden
+                            anında gönderin.
+                        </p>
+
+                    </article>
+
+
+                    <article class="landing-feature-card reveal reveal-delay-2">
+
+                        <div class="landing-feature-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h3>
+                            Kişi Yönetimi
+                        </h3>
+
+                        <p>
+                            Kayıtlı kişilerinizi tek bir yerden
+                            düzenleyin ve kolayca bulun.
+                        </p>
+
+                    </article>
+
+
+                    <article class="landing-feature-card reveal">
+
+                        <div class="landing-feature-icon">
+                            <i class="bi bi-paperclip"></i>
+                        </div>
+
+                        <h3>
+                            Dosya Gönderimi
+                        </h3>
+
+                        <p>
+                            Görsel, PDF ve belgelerinizi
+                            mesajlarınıza ekleyin.
+                        </p>
+
+                    </article>
+
+
+                    <article class="landing-feature-card reveal reveal-delay-1">
+
+                        <div class="landing-feature-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <h3>
+                            Mesaj Geçmişi
+                        </h3>
+
+                        <p>
+                            Önceki gönderimlerinizi ve işlem
+                            geçmişinizi tek ekrandan görüntüleyin.
+                        </p>
+
+                    </article>
+
+
+                    <article class="landing-feature-card reveal reveal-delay-2">
+
+                        <div class="landing-feature-icon">
+                            <i class="bi bi-check2-circle"></i>
+                        </div>
+
+                        <h3>
+                            Durum Takibi
+                        </h3>
+
+                        <p>
+                            Gönderilen, teslim edilen ve başarısız
+                            mesajları takip edin.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- HOW IT WORKS                                      -->
+        <!-- ================================================= -->
+
+        <section id="how-it-works"
+                 class="landing-section landing-how">
+
+            <div class="landing-container">
+
+                <div class="landing-section-heading reveal">
+
+                    <span class="landing-section-badge">
+                        Nasıl Çalışır?
+                    </span>
+
+                    <h2>
+                        3 adımda mesajını hazırla
+                    </h2>
+
+                    <p>
+                        Karmaşık süreçler yok.
+                        Mesajını birkaç adımda hazırla.
+                    </p>
+
+                </div>
+
+
+                <div class="landing-steps">
+
+                    <div class="landing-step reveal">
+
+                        <div class="landing-step-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Alıcını seç
+                        </h3>
+
+                        <p>
+                            Kayıtlı kişilerinden birini seç veya
+                            telefon numarasını gir.
+                        </p>
+
+                    </div>
+
+
+                    <div class="landing-step-line">
+                    </div>
+
+
+                    <div class="landing-step reveal reveal-delay-1">
+
+                        <div class="landing-step-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Mesajını oluştur
+                        </h3>
+
+                        <p>
+                            Mesajını yaz ve istersen
+                            dosya veya görsel ekle.
+                        </p>
+
+                    </div>
+
+
+                    <div class="landing-step-line">
+                    </div>
+
+
+                    <div class="landing-step reveal reveal-delay-2">
+
+                        <div class="landing-step-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Gönder veya planla
+                        </h3>
+
+                        <p>
+                            Hemen gönder veya ileri bir tarih
+                            ve saat belirle.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="landing-how-action reveal">
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="landing-primary-button">
+
+                        Hemen Başla
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- PRODUCT SHOWCASE                                  -->
+        <!-- ================================================= -->
+
+        <section id="about"
+                 class="landing-section landing-product-section">
+
+            <div class="landing-container">
+
+
+                <div class="landing-section-heading reveal">
+
+                    <span class="landing-section-badge">
+                        Ürün
+                    </span>
+
+                    <h2>
+                        Her şey elinizin altında
+                    </h2>
+
+                    <p>
+                        Mesaj yönetiminin tüm adımlarını
+                        tek bir panelden kontrol edin.
+                    </p>
+
+                </div>
+
+
+                <!-- DASHBOARD -->
+
+                <div class="landing-product-row">
+
+                    <div class="landing-product-copy reveal">
+
+                        <span class="landing-small-badge">
+                            Genel Bakış
+                        </span>
+
+                        <h3>
+                            Dashboard
+                        </h3>
+
+                        <p>
+                            Planlanan, gönderilen ve başarısız
+                            mesajlarınızı tek bir ekranda görüntüleyin.
+                        </p>
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="landing-text-link">
+
+                            Daha fazla bilgi
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="landing-browser-card reveal reveal-right">
+
+                        <div class="browser-bar">
+
+                            <div class="browser-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="browser-url">
+                                MessageFlow / Dashboard
+                            </div>
+
+                        </div>
+
+
+                        <div class="browser-content dashboard-preview">
+
+                            <div class="preview-sidebar">
+
+                                <strong>
+                                    MessageFlow
+                                </strong>
+
+                                <span>Dashboard</span>
+                                <span>Yeni Mesaj</span>
+                                <span>Planlanan</span>
+                                <span>Geçmiş</span>
+
+                            </div>
+
+
+                            <div class="preview-main">
+
+                                <div class="preview-cards">
+
+                                    <span>
+                                        <strong>4</strong>
+                                        Planlanan
+                                    </span>
+
+                                    <span>
+                                        <strong>8</strong>
+                                        Bugün
+                                    </span>
+
+                                    <span>
+                                        <strong>23</strong>
+                                        Gönderildi
+                                    </span>
+
+                                </div>
+
+
+                                <div class="preview-list">
+
+                                    <p>Ayşe Yılmaz</p>
+                                    <p>Mehmet Kaya</p>
+                                    <p>Elif Demir</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- NEW MESSAGE -->
+
+                <div class="landing-product-row reverse">
+
+                    <div class="landing-browser-card reveal reveal-left">
+
+                        <div class="browser-bar">
+
+                            <div class="browser-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="browser-url">
+                                MessageFlow / Yeni Mesaj
+                            </div>
+
+                        </div>
+
+
+                        <div class="browser-content message-preview">
+
+                            <label>
+                                ALICI
+                            </label>
+
+                            <div class="preview-input">
+                                Ayşe Yılmaz
+                            </div>
+
+                            <label>
+                                MESAJ
+                            </label>
+
+                            <div class="preview-message-box">
+                                Merhaba! Yarınki toplantımız için
+                                hatırlatma mesajıdır.
+                            </div>
+
+                            <label>
+                                GÖNDERİM ZAMANI
+                            </label>
+
+                            <div class="preview-schedule">
+
+                                <span>
+                                    İleri Tarih
+                                </span>
+
+                                <span>
+                                    18 Ağustos 2026, 09:00
+                                </span>
+
+                            </div>
+
+
+                            <button type="button">
+                                Planla
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="landing-product-copy reveal">
+
+                        <span class="landing-small-badge">
+                            Mesaj Oluştur
+                        </span>
+
+                        <h3>
+                            Yeni Mesaj
+                        </h3>
+
+                        <p>
+                            Kişini seç, mesajını yaz, gerekiyorsa
+                            dosyanı ekle ve hemen gönder veya planla.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- HISTORY -->
+
+                <div class="landing-product-row">
+
+                    <div class="landing-product-copy reveal">
+
+                        <span class="landing-small-badge">
+                            Geçmiş & Takip
+                        </span>
+
+                        <h3>
+                            Mesaj Geçmişi
+                        </h3>
+
+                        <p>
+                            Tüm gönderim geçmişine erişin.
+                            Mesajların alıcısını, zamanını ve
+                            durumunu tek yerden görün.
+                        </p>
+
+                    </div>
+
+
+                    <div class="landing-browser-card reveal reveal-right">
+
+                        <div class="browser-bar">
+
+                            <div class="browser-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="browser-url">
+                                MessageFlow / Geçmiş
+                            </div>
+
+                        </div>
+
+
+                        <div class="browser-content history-preview">
+
+                            <div>
+                                <strong>Ayşe Yılmaz</strong>
+                                <span>Toplantı hatırlatması</span>
+                                <em class="success">
+                                    Teslim Edildi
+                                </em>
+                            </div>
+
+                            <div>
+                                <strong>Mehmet Kaya</strong>
+                                <span>Dosya iletildi</span>
+                                <em>
+                                    Gönderildi
+                                </em>
+                            </div>
+
+                            <div>
+                                <strong>Elif Demir</strong>
+                                <span>Randevu hatırlatması</span>
+                                <em class="failed">
+                                    Başarısız
+                                </em>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- STATUS                                            -->
+        <!-- ================================================= -->
+
+        <section class="landing-section landing-status-section">
+
+            <div class="landing-container landing-status-grid">
+
+
+                <div class="landing-status-copy reveal">
+
+                    <span class="landing-section-badge">
+                        Durum Takibi
+                    </span>
+
+                    <h2>
+                        Mesajının hangi aşamada olduğunu bil.
+                    </h2>
+
+                    <p>
+                        Mesajın gönderildi mi, teslim edildi mi
+                        veya gönderim sırasında bir problem mi
+                        oluştu? Durumları tek bir bakışta takip edin.
+                    </p>
+
+
+                    <div class="landing-status-list">
+
+                        <div class="landing-status-item sent">
+
+                            <i class="bi bi-check2"></i>
+
+                            <div>
+
+                                <strong>
+                                    Gönderildi
+                                </strong>
+
+                                <span>
+                                    Mesaj gönderim için kabul edildi.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="landing-status-item delivered">
+
+                            <i class="bi bi-check2-all"></i>
+
+                            <div>
+
+                                <strong>
+                                    Teslim Edildi
+                                </strong>
+
+                                <span>
+                                    Mesaj alıcının cihazına ulaştı.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="landing-status-item failed">
+
+                            <i class="bi bi-x-lg"></i>
+
+                            <div>
+
+                                <strong>
+                                    Başarısız
+                                </strong>
+
+                                <span>
+                                    Gönderim tamamlanamadı.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="landing-notification-panel reveal reveal-right">
+
+                    <div class="notification-title">
+
+                        <strong>
+                            Bildirimler
+                        </strong>
+
+                        <span>
+                            3
+                        </span>
+
+                    </div>
+
+
+                    <div class="notification-row">
+
+                        <i class="notification-dot green"></i>
+
+                        <div>
+
+                            <strong>
+                                Ayşe Yılmaz
+                            </strong>
+
+                            <span>
+                                adlı kişiye planladığınız mesaj gönderildi.
+                            </span>
+
+                            <small>
+                                Az önce
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notification-row">
+
+                        <i class="notification-dot green"></i>
+
+                        <div>
+
+                            <strong>
+                                Mehmet Kaya
+                            </strong>
+
+                            <span>
+                                adlı kişiye mesajınız teslim edildi.
+                            </span>
+
+                            <small>
+                                5 dk önce
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notification-row">
+
+                        <i class="notification-dot red"></i>
+
+                        <div>
+
+                            <strong>
+                                Elif Demir
+                            </strong>
+
+                            <span>
+                                adlı kişiye mesaj gönderilemedi.
+                            </span>
+
+                            <small>
+                                1 sa önce
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- BENEFIT                                           -->
+        <!-- ================================================= -->
+
+        <section class="landing-benefit-section">
+
+            <div class="landing-container landing-benefit-grid">
+
+
+                <div class="landing-benefit-copy reveal">
+
+                    <h2>
+                        Mesajlarını unutma.
+                        Zamanını mesajlara göre planlama.
+                    </h2>
+
+                    <p>
+                        Mesajlarını önceden hazırla.
+                        Gönderim zamanı geldiğinde MessageFlow
+                        senin için süreci yönetsin.
+                    </p>
+
+
+                    <div class="landing-benefit-list">
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Önemli mesajlarını önceden hazırla
+                        </span>
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Hatırlatmalarını ileri tarihe planla
+                        </span>
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Gönderim geçmişini tek yerden takip et
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="landing-benefit-card reveal reveal-right">
+
+                    <div>
+
+                        <i class="bi bi-calendar-check"></i>
+
+                        <strong>
+                            Planla
+                        </strong>
+
+                        <span>
+                            Tarih ve saat belirle
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="bi bi-send-check"></i>
+
+                        <strong>
+                            Gönder
+                        </strong>
+
+                        <span>
+                            Mesaj zamanı geldiğinde gönderilsin
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="bi bi-clock-history"></i>
+
+                        <strong>
+                            Takip Et
+                        </strong>
+
+                        <span>
+                            Geçmişini ve durumunu görüntüle
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- FINAL CTA                                         -->
+        <!-- ================================================= -->
+
+        <section id="start"
+                 class="landing-final-section">
+
+            <div class="landing-container">
+
+                <div class="landing-final-card reveal">
+
+                    <div class="landing-final-icon">
+                        <i class="bi bi-chat-fill"></i>
+                    </div>
+
+                    <h2>
+                        Mesajlarını bugünden planlamaya başla.
+                    </h2>
+
+                    <p>
+                        Gönderimlerini tek yerde yönet,
+                        zamanı geldiğinde MessageFlow senin için göndersin.
+                    </p>
+
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="landing-primary-button">
+
+                        MessageFlow'u Kullanmaya Başla
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================================================= -->
+    <!-- FOOTER                                            -->
+    <!-- ================================================= -->
+
+    <footer class="landing-footer">
+
+        <div class="landing-container">
+
+
+            <div class="landing-footer-top">
+
+                <a href="#home"
+                   class="landing-footer-logo">
+
+                    <span class="landing-logo-icon">
+                        <i class="bi bi-chat-fill"></i>
+                    </span>
+
+                    <strong>
+                        Message<span>Flow</span>
+                    </strong>
+
+                </a>
+
+
+                <nav>
+
+                    <a href="#features">
+                        Özellikler
+                    </a>
+
+                    <a href="#how-it-works">
+                        Nasıl Çalışır?
+                    </a>
+
+                    <a href="#">
+                        Gizlilik
+                    </a>
+
+                    <a href="#">
+                        İletişim
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="landing-footer-bottom">
+
+                © 2026 MessageFlow. Tüm hakları saklıdır.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>

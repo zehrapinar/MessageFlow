@@ -115,15 +115,29 @@ namespace MessageFlow.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
-            var contact = await _context.Contacts.FindAsync(id);
+            var contact = await _context.Contacts
+                .FirstOrDefaultAsync(c => c.Id == id);
 
             if (contact == null)
             {
                 return NotFound();
             }
 
+            var relatedMessages = await _context.Messages
+                .Where(m => m.ContactId == id)
+                .ToListAsync();
+
+            foreach (var message in relatedMessages)
+            {
+                message.ContactId = null;
+            }
+
             _context.Contacts.Remove(contact);
+
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] =
+                "Kişi başarıyla silindi.";
 
             return RedirectToAction(nameof(Index));
         }
